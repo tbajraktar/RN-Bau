@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RN Bau | Bauunternehmen & Sanierung</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Roboto:wght@300;400;700&display=swap');
+        
+        body { font-family: 'Roboto', sans-serif; scroll-behavior: smooth; }
+        h1, h2, h3 { font-family: 'Oswald', sans-serif; text-transform: uppercase; }
+        .yellow-accent { color: #facc15; }
+        .bg-yellow-accent { background-color: #facc15; }
+        .bg-construction-black { background-color: #1a1a1a; }
+        
+        .filter-btn.active {
+            background-color: #facc15;
+            color: #000;
+        }
+
+        .portfolio-item { transition: all 0.5s ease; }
+        .portfolio-item.hidden { display: none; opacity: 0; transform: scale(0.9); }
+    </style>
+</head>
+<body class="bg-white text-gray-900 overflow-x-hidden">
+
+    <!-- Header -->
+    <header class="bg-construction-black text-white sticky top-0 z-50 shadow-lg border-b-4 border-yellow-400">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="bg-yellow-400 text-black font-bold p-2 text-2xl">RN</div>
+                <span class="text-2xl font-bold tracking-tighter">BAU</span>
+            </div>
+            
+            <div class="flex space-x-4 items-center">
+                <button onclick="changeLanguage('de')" class="hover:scale-110 transition transform" title="Deutsch">
+                    <img src="https://flagcdn.com/w40/de.png" alt="DE" class="w-6 h-4 rounded-sm">
+                </button>
+                <button onclick="changeLanguage('en')" class="hover:scale-110 transition transform" title="English">
+                    <img src="https://flagcdn.com/w40/gb.png" alt="EN" class="w-6 h-4 rounded-sm">
+                </button>
+                <button onclick="changeLanguage('it')" class="hover:scale-110 transition transform" title="Italiano">
+                    <img src="https://flagcdn.com/w40/it.png" alt="IT" class="w-6 h-4 rounded-sm">
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="relative h-[90vh] flex items-center bg-zinc-900">
+        <div class="absolute inset-0 opacity-50">
+            <img src="https://images.unsplash.com/photo-1503387762-592dee58c460?q=80&w=2000&auto=format&fit=crop" alt="Construction High Quality" class="w-full h-full object-cover">
+        </div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="max-w-4xl border-l-8 border-yellow-400 pl-8 bg-black bg-opacity-30 py-6">
+                <h1 id="hero-title" class="text-5xl md:text-8xl font-bold text-white mb-4 leading-none">
+                    EXZELLENZ IM <span class="yellow-accent">HANDWERK</span>
+                </h1>
+                <p id="hero-subtitle" class="text-xl md:text-2xl text-gray-100 mb-8 max-w-2xl font-light">
+                    Seit Jahren Ihr zuverlässiger Partner für schlüsselfertige Renovierungen, innovative Fassadengestaltung und präzise Innenausbau-Projekte in ganz Deutschland.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#contact" id="hero-btn-1" class="bg-yellow-400 text-black px-10 py-4 font-bold text-lg hover:bg-white transition duration-300">UNSERE SERVICES</a>
+                    <a href="#portfolio" id="hero-btn-2" class="border-2 border-white text-white px-10 py-4 font-bold text-lg hover:bg-yellow-400 hover:text-black hover:border-yellow-400 transition duration-300">PROJEKTE SEHEN</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="bg-yellow-400 py-10">
+        <div class="container mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            <div>
+                <div class="text-4xl font-bold text-black">500+</div>
+                <div id="stat-1" class="text-sm font-bold uppercase tracking-widest">Projekte</div>
+            </div>
+            <div>
+                <div class="text-4xl font-bold text-black">15+</div>
+                <div id="stat-2" class="text-sm font-bold uppercase tracking-widest">Jahre Erfahrung</div>
+            </div>
+            <div>
+                <div class="text-4xl font-bold text-black">100%</div>
+                <div id="stat-3" class="text-sm font-bold uppercase tracking-widest">Zufriedenheit</div>
+            </div>
+            <div>
+                <div class="text-4xl font-bold text-black">24/7</div>
+                <div id="stat-4" class="text-sm font-bold uppercase tracking-widest">Support</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-4 flex flex-wrap items-center">
+            <div class="w-full lg:w-1/2 mb-10 lg:mb-0 pr-0 lg:pr-12">
+                <h2 id="about-title" class="text-4xl font-bold mb-6">WARUM RN BAU?</h2>
+                <p id="about-text-1" class="text-lg text-gray-700 mb-6 leading-relaxed">
+                    RN Bau steht für Integrität, Qualität und Termintreue. Wir verstehen, dass Ihr Zuhause oder Ihr Geschäftsobjekt Ihre wichtigste Investition ist. Deshalb arbeiten wir nur mit den besten Materialien und modernsten Techniken.
+                </p>
+                <p id="about-text-2" class="text-lg text-gray-700 mb-6 leading-relaxed">
+                    Unser Team aus Experten berät Sie von der ersten Planung bis zur finalen Übergabe. Ob kleine Modernisierung oder Großprojekt – wir garantieren ein Ergebnis, das Ihre Erwartungen übertrifft.
+                </p>
+                <ul class="space-y-3">
+                    <li class="flex items-center space-x-2"><i class="fas fa-check-circle yellow-accent"></i> <span id="check-1">Kostenlose Beratung vor Ort</span></li>
+                    <li class="flex items-center space-x-2"><i class="fas fa-check-circle yellow-accent"></i> <span id="check-2">Festpreisgarantie ohne versteckte Kosten</span></li>
+                    <li class="flex items-center space-x-2"><i class="fas fa-check-circle yellow-accent"></i> <span id="check-3">Hochqualifizierte Fachkräfte</span></li>
+                </ul>
+            </div>
+            <div class="w-full lg:w-1/2">
+                <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=1000&auto=format&fit=crop" alt="Work Process" class="rounded shadow-2xl border-r-8 border-b-8 border-yellow-400">
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-20 bg-gray-100">
+        <div class="container mx-auto px-4 text-center">
+            <h2 id="portfolio-title" class="text-4xl font-bold mb-4">UNSERE REFERENZEN</h2>
+            <div class="h-1 w-20 bg-yellow-400 mx-auto mb-10"></div>
+            
+            <!-- Filters -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <button onclick="filterPortfolio('all')" class="filter-btn active px-6 py-2 border-2 border-yellow-400 font-bold hover:bg-yellow-400 transition" data-filter="all" id="btn-all">ALLE</button>
+                <button onclick="filterPortfolio('reno')" class="filter-btn px-6 py-2 border-2 border-yellow-400 font-bold hover:bg-yellow-400 transition" data-filter="reno" id="btn-reno">RENOVIERUNG</button>
+                <button onclick="filterPortfolio('fas')" class="filter-btn px-6 py-2 border-2 border-yellow-400 font-bold hover:bg-yellow-400 transition" data-filter="fas" id="btn-fas">FASSADE</button>
+                <button onclick="filterPortfolio('tile')" class="filter-btn px-6 py-2 border-2 border-yellow-400 font-bold hover:bg-yellow-400 transition" data-filter="tile" id="btn-tile">FLIESEN</button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Reno 1 -->
+                <div class="portfolio-item reno group relative overflow-hidden h-80 shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-black bg-opacity-70 flex flex-col justify-center items-center opacity-0 group-hover:opacity-100 transition duration-300">
+                        <h4 class="text-yellow-400 font-bold text-xl uppercase">Loft Sanierung</h4>
+                        <p class="text-white">Berlin, 2023</p>
+                    </div>
+                </div>
+                <!-- Fasada 1 -->
+                <div class="portfolio-item fas group relative overflow-hidden h-80 shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1590060153074-30a430638104?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-black bg-opacity-70 flex flex-col justify-center items-center opacity-0 group-hover:opacity-100 transition duration-300">
+                        <h4 class="text-yellow-400 font-bold text-xl uppercase">Wärmedämmung</h4>
+                        <p class="text-white">München, 2024</p>
+                    </div>
+                </div>
+                <!-- Pllaka 1 -->
+                <div class="portfolio-item tile group relative overflow-hidden h-80 shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-black bg-opacity-70 flex flex-col justify-center items-center opacity-0 group-hover:opacity-100 transition duration-300">
+                        <h4 class="text-yellow-400 font-bold text-xl uppercase">Luxus Bad</h4>
+                        <p class="text-white">Hamburg, 2023</p>
+                    </div>
+                </div>
+                <!-- Reno 2 -->
+                <div class="portfolio-item reno group relative overflow-hidden h-80 shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-black bg-opacity-70 flex flex-col justify-center items-center opacity-0 group-hover:opacity-100 transition duration-300">
+                        <h4 class="text-yellow-400 font-bold text-xl uppercase">Modernes Wohnzimmer</h4>
+                        <p class="text-white">Köln, 2023</p>
+                    </div>
+                </div>
+                <!-- Fasada 2 -->
+                <div class="portfolio-item fas group relative overflow-hidden h-80 shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1516156008625-3a9d6067fab5?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-black bg-opacity-70 flex flex-col justify-center items-center opacity-0 group-hover:opacity-100 transition duration-300">
+                        <h4 class="text-yellow-400 font-bold text-xl uppercase">Glasfassade</h4>
+                        <p class="text-white">Frankfurt, 2022</p>
+                    </div>
+                </div>
+                <!-- Pllaka 2 -->
+                <div class="portfolio-item tile group relative overflow-hidden h-80 shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1523413555809-0fb8a4a2c703?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-black bg-opacity-70 flex flex-col justify-center items-center opacity-0 group-hover:opacity-100 transition duration-300">
+                        <h4 class="text-yellow-400 font-bold text-xl uppercase">Küche-Backsplash</h4>
+                        <p class="text-white">Stuttgart, 2024</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-construction-black text-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-wrap -mx-4">
+                <div class="w-full lg:w-1/2 px-4 mb-12 lg:mb-0">
+                    <h2 id="contact-title" class="text-4xl font-bold mb-6 italic">BEREIT FÜR DEN NÄCHSTEN SCHRITT?</h2>
+                    <p id="contact-p-1" class="text-gray-300 mb-6 text-lg">Ein Bauprojekt erfordert Vertrauen. Wir bieten Ihnen volle Transparenz und eine detaillierte Kostenaufstellung vor jedem Start.</p>
+                    <p id="contact-p-2" class="text-gray-400 mb-10 border-l-4 border-yellow-400 pl-4">Rufen Sie uns an oder senden Sie uns eine Nachricht über das Formular. Unser technisches Team antwortet in der Regel innerhalb von 24 Stunden, um einen Besichtigungstermin zu vereinbaren.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-center space-x-6">
+                            <div class="bg-yellow-400 text-black p-4 text-xl">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div>
+                                <p id="label-phone" class="text-sm text-yellow-400 uppercase tracking-widest">Hotline</p>
+                                <p class="text-2xl font-bold">+49 123 456 7890</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-6">
+                            <div class="bg-yellow-400 text-black p-4 text-xl">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <p id="label-office" class="text-sm text-yellow-400 uppercase tracking-widest">Büro</p>
+                                <p class="text-2xl font-bold">Hauptstraße 123, 80331 München</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="w-full lg:w-1/2 px-4">
+                    <form onsubmit="handleSubmit(event)" class="bg-zinc-800 p-10 border border-zinc-700">
+                        <h3 id="form-title" class="text-2xl font-bold mb-8">ANFRAGE SENDEN</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                            <input type="text" id="input-name" placeholder="Vorname Nachname" required class="w-full bg-zinc-900 border border-zinc-700 p-4 text-white focus:border-yellow-400 outline-none">
+                            <input type="email" id="input-email" placeholder="E-Mail Adresse" required class="w-full bg-zinc-900 border border-zinc-700 p-4 text-white focus:border-yellow-400 outline-none">
+                        </div>
+                        <div class="mb-4">
+                            <select id="select-service" class="w-full bg-zinc-900 border border-zinc-700 p-4 text-white focus:border-yellow-400 outline-none">
+                                <option value="" disabled selected id="opt-default">Interessiert an...</option>
+                                <option value="reno" id="opt-reno">Renovierung</option>
+                                <option value="fasada" id="opt-fas">Fassadenbau</option>
+                                <option value="pllaka" id="opt-tile">Fliesen & Pllaka</option>
+                                <option value="other" id="opt-other">Sonstiges</option>
+                            </select>
+                        </div>
+                        <textarea id="input-message" rows="5" placeholder="Beschreiben Sie kurz Ihr Vorhaben..." required class="w-full bg-zinc-900 border border-zinc-700 p-4 text-white focus:border-yellow-400 outline-none mb-6"></textarea>
+                        <button type="submit" id="submit-btn" class="w-full bg-yellow-400 text-black font-bold py-4 hover:bg-white transition duration-300 uppercase tracking-widest">
+                            JETZT KOSTENLOSES ANGEBOT ANFORDERN
+                        </button>
+                    </form>
+                    <div id="success-msg" class="hidden mt-4 bg-green-600 text-white p-4 text-center font-bold">
+                        Vielen Dank! Wir werden uns in Kürze bei Ihnen melden.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-gray-600 py-12">
+        <div class="container mx-auto px-4 text-center">
+            <div class="flex items-center justify-center space-x-2 mb-6">
+                <div class="bg-gray-800 text-yellow-400 font-bold p-1 text-xl">RN</div>
+                <span class="text-xl font-bold text-white tracking-tighter">BAU</span>
+            </div>
+            <p id="footer-text" class="max-w-md mx-auto mb-8">Ihr Experte für Bauwesen und Modernisierung. Qualität, die man sieht. Vertrauen, das bleibt.</p>
+            <div class="flex justify-center space-x-6 mb-8">
+                <a href="#" class="hover:text-yellow-400 transition"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="hover:text-yellow-400 transition"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="hover:text-yellow-400 transition"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+            <p>&copy; 2024 RN BAU. <span id="footer-rights">Alle Rechte vorbehalten.</span></p>
+        </div>
+    </footer>
+
+    <script>
+        const translations = {
+            'de': {
+                'hero-title': 'EXZELLENZ IM <span class="yellow-accent">HANDWERK</span>',
+                'hero-subtitle': 'Seit Jahren Ihr zuverlässiger Partner für schlüsselfertige Renovierungen, innovative Fassadengestaltung und präzise Innenausbau-Projekte in ganz Deutschland.',
+                'hero-btn-1': 'UNSERE SERVICES',
+                'hero-btn-2': 'PROJEKTE SEHEN',
+                'stat-1': 'Projekte', 'stat-2': 'Jahre Erfahrung', 'stat-3': 'Zufriedenheit', 'stat-4': 'Support',
+                'about-title': 'WARUM RN BAU?',
+                'about-text-1': 'RN Bau steht für Integrität, Qualität und Termintreue. Wir verstehen, dass Ihr Zuhause oder Ihr Geschäftsobjekt Ihre wichtigste Investition ist.',
+                'about-text-2': 'Unser Team berät Sie von der Planung bis zur Übergabe. Wir garantieren Exzellenz, die Ihre Erwartungen übertrifft.',
+                'check-1': 'Kostenlose Beratung vor Ort', 'check-2': 'Festpreisgarantie', 'check-3': 'Hochqualifizierte Fachkräfte',
+                'portfolio-title': 'UNSERE REFERENZEN',
+                'btn-all': 'ALLE', 'btn-reno': 'RENOVIERUNG', 'btn-fas': 'FASSADE', 'btn-tile': 'PLLAKA / FLIESEN',
+                'contact-title': 'BEREIT FÜR DEN NÄCHSTEN SCHRITT?',
+                'contact-p-1': 'Ein Bauprojekt erfordert Vertrauen. Wir bieten Ihnen volle Transparenz und eine detaillierte Kostenaufstellung vor jedem Start.',
+                'contact-p-2': 'Rufen Sie uns an oder senden Sie uns eine Nachricht über das Formular. Unser technisches Team antwortet in der Regel innerhalb von 24 Stunden.',
+                'label-phone': 'Hotline', 'label-office': 'Büro',
+                'form-title': 'ANFRAGE SENDEN',
+                'input-name': 'Vorname Nachname', 'input-email': 'E-Mail Adresse', 'input-message': 'Beschreiben Sie kurz Ihr Vorhaben...',
+                'opt-default': 'Interessiert an...', 'opt-reno': 'Renovierung', 'opt-fas': 'Fassadenbau', 'opt-tile': 'Fliesen & Pllaka', 'opt-other': 'Sonstiges',
+                'submit-btn': 'JETZT KOSTENLOSES ANGEBOT ANFORDERN',
+                'success': 'Vielen Dank! Wir werden uns in Kürze melden.',
+                'footer-text': 'Ihr Experte für Bauwesen und Modernisierung. Qualität, die man sieht. Vertrauen, das bleibt.',
+                'footer-rights': 'Alle Rechte vorbehalten.'
+            },
+            'en': {
+                'hero-title': 'EXCELLENCE IN <span class="yellow-accent">CRAFT</span>',
+                'hero-subtitle': 'For years your reliable partner for turnkey renovations, innovative facade design and precise interior construction projects throughout Germany.',
+                'hero-btn-1': 'OUR SERVICES',
+                'hero-btn-2': 'VIEW PROJECTS',
+                'stat-1': 'Projects', 'stat-2': 'Years Experience', 'stat-3': 'Satisfaction', 'stat-4': 'Support',
+                'about-title': 'WHY RN BAU?',
+                'about-text-1': 'RN Bau stands for integrity, quality, and on-time delivery. We understand that your home or business is your most important investment.',
+                'about-text-2': 'Our team of experts advises you from initial planning to final handover. We guarantee results that exceed expectations.',
+                'check-1': 'Free on-site consultation', 'check-2': 'Fixed price guarantee', 'check-3': 'Highly qualified specialists',
+                'portfolio-title': 'OUR PORTFOLIO',
+                'btn-all': 'ALL', 'btn-reno': 'RENOVATION', 'btn-fas': 'FACADE', 'btn-tile': 'TILES',
+                'contact-title': 'READY FOR THE NEXT STEP?',
+                'contact-p-1': 'A construction project requires trust. We offer full transparency and a detailed cost breakdown before every start.',
+                'contact-p-2': 'Call us or send a message via the form. Our technical team usually responds within 24 hours to arrange an appointment.',
+                'label-phone': 'Hotline', 'label-office': 'Office',
+                'form-title': 'SEND INQUIRY',
+                'input-name': 'Full Name', 'input-email': 'Email Address', 'input-message': 'Briefly describe your project...',
+                'opt-default': 'Interested in...', 'opt-reno': 'Renovation', 'opt-fas': 'Facade Works', 'opt-tile': 'Tiles & Flooring', 'opt-other': 'Other',
+                'submit-btn': 'REQUEST A FREE QUOTE NOW',
+                'success': 'Thank you! We will be in touch shortly.',
+                'footer-text': 'Your expert for construction and modernization. Quality you can see. Trust that lasts.',
+                'footer-rights': 'All rights reserved.'
+            },
+            'it': {
+                'hero-title': 'ECCELLENZA NEL <span class="yellow-accent">COSTRUIRE</span>',
+                'hero-subtitle': 'Da anni il vostro partner affidabile per ristrutturazioni chiavi in mano, design di facciate innovative e interni precisi in tutta la Germania.',
+                'hero-btn-1': 'I NOSTRI SERVIZI',
+                'hero-btn-2': 'VEDI PROGETTI',
+                'stat-1': 'Progetti', 'stat-2': 'Anni Esperienza', 'stat-3': 'Soddisfazione', 'stat-4': 'Supporto',
+                'about-title': 'PERCHÉ RN BAU?',
+                'about-text-1': 'RN Bau è sinonimo di integrità, qualità e puntualità. Sappiamo che la vostra casa o azienda è il vostro investimento più importante.',
+                'about-text-2': 'Il nostro team di esperti vi consiglia dalla pianificazione alla consegna finale. Garantiamo risultati oltre le aspettative.',
+                'check-1': 'Consulenza gratuita sul posto', 'check-2': 'Prezzo fisso garantito', 'check-3': 'Specialisti altamente qualificati',
+                'portfolio-title': 'NOSTRI LAVORI',
+                'btn-all': 'TUTTO', 'btn-reno': 'RISTRUTTURAZIONE', 'btn-fas': 'FACCIATE', 'btn-tile': 'PIASTRELLE',
+                'contact-title': 'PRONTI PER IL PROSSIMO PASSO?',
+                'contact-p-1': 'Un progetto di costruzione richiede fiducia. Offriamo totale trasparenza e un preventivo dettagliato prima di ogni inizio.',
+                'contact-p-2': 'Chiamateci o inviate un messaggio tramite il modulo. Il nostro team tecnico risponde solitamente entro 24 ore.',
+                'label-phone': 'Hotline', 'label-office': 'Ufficio',
+                'form-title': 'INVIA RICHIESTA',
+                'input-name': 'Nome e Cognome', 'input-email': 'Indirizzo Email', 'input-message': 'Descrivi brevemente il tuo progetto...',
+                'opt-default': 'Interessato a...', 'opt-reno': 'Ristrutturazione', 'opt-fas': 'Facciate', 'opt-tile': 'Piastrelle', 'opt-other': 'Altro',
+                'submit-btn': 'RICHIEDI UN PREVENTIVO GRATUITO',
+                'success': 'Grazie! Ti contatteremo a breve.',
+                'footer-text': 'Il tuo esperto in costruzioni e ammodernamenti. Qualità visibile. Fiducia che dura.',
+                'footer-rights': 'Tutti i diritti riservati.'
+            }
+        };
+
+        function changeLanguage(lang) {
+            const content = translations[lang];
+            for (const key in content) {
+                const el = document.getElementById(key);
+                if (el) {
+                    // Check if element is an input, textarea or select
+                    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                        el.placeholder = content[key];
+                    } else if (key === 'hero-title') {
+                        el.innerHTML = content[key];
+                    } else {
+                        el.textContent = content[key];
+                    }
+                }
+            }
+            document.documentElement.lang = lang;
+        }
+
+        function filterPortfolio(category) {
+            const items = document.querySelectorAll('.portfolio-item');
+            const btns = document.querySelectorAll('.filter-btn');
+            
+            btns.forEach(btn => {
+                if(btn.getAttribute('data-filter') === category) btn.classList.add('active');
+                else btn.classList.remove('active');
+            });
+
+            items.forEach(item => {
+                if (category === 'all' || item.classList.contains(category)) {
+                    item.classList.remove('hidden');
+                } else {
+                    item.classList.add('hidden');
+                }
+            });
+        }
+
+        function handleSubmit(e) {
+            e.preventDefault();
+            const msg = document.getElementById('success-msg');
+            msg.classList.remove('hidden');
+            e.target.reset();
+            setTimeout(() => msg.classList.add('hidden'), 5000);
+        }
+    </script>
+</body>
+</html>
